@@ -47,7 +47,7 @@ def recommendation_cards(items):
     for item in items:
         message = ''.join(f'<p>{e(paragraph)}</p>' for paragraph in item['paragraphs'])
         date = f'<span class="recommendation-date">{e(item["date"])}</span>' if item['date'] else ''
-        note = '<span class="recommendation-note">Trechos da carta original</span>' if item.get('excerpt') else ''
+        note = f'<span class="recommendation-note">{e(item.get("excerpt_label", "Trechos da carta original"))}</span>' if item.get('excerpt') else ''
         link = ''
         if item.get('attachment'):
             download = ' download' if item['attachment'].endswith('.docx') else ''
